@@ -91,10 +91,12 @@ DBS_TC_f_db = 20*log10(abs(DBS_TC_f) + 1e-10);
 
 figure();
 plot(f_axis_resampled,DBS_SC_f_db);
+xlim([-150e3 150e3])
 title('DSB-SC — Frequency Domain')
 
 figure();
 plot(f_axis_resampled,DBS_TC_f_db);
+xlim([-150e3 150e3])
 title('DSB-TC — Frequency Domain')
 
 
@@ -140,12 +142,12 @@ t_cohDet = (0:length(DBS_SC)-1)'/f_resampled;
 c1 = cos(2 * pi * f_carrier * t_cohDet);
 c2 = cos(2 * pi * (f_carrier + 100) * t_cohDet);
 c3 = cos(2 * pi * f_carrier * t_cohDet + (20*pi/180));
-X_snr0  = awgn(DBS_SC,0 ,"measured");
-X_snr10 = awgn(DBS_SC,10,"measured");
-X_snr30 = awgn(DBS_SC,30,"measured");
+%X_snr0  = awgn(DBS_SC,0 ,"measured");
+%X_snr10 = awgn(DBS_SC,10,"measured");
+%X_snr30 = awgn(DBS_SC,30,"measured");
 
-CoherentDetector(X_snr0,f_resampled,c1,t_cohDet,4000,"Coherent Detector SNR_0",p,q,original_Fs);
-CoherentDetector(X_snr10,f_resampled,c1,t_cohDet,4000,"Coherent Detector SNR_10",p,q,original_Fs);
-CoherentDetector(X_snr30,f_resampled,c1,t_cohDet,4000,"Coherent Detector SNR_30",p,q,original_Fs);
+%CoherentDetector(X_snr0,f_resampled,c1,t_cohDet,4000,"Coherent Detector SNR_0",p,q,original_Fs);
+%CoherentDetector(X_snr10,f_resampled,c1,t_cohDet,4000,"Coherent Detector SNR_10",p,q,original_Fs);
+%CoherentDetector(X_snr30,f_resampled,c1,t_cohDet,4000,"Coherent Detector SNR_30",p,q,original_Fs);
 CoherentDetector(DBS_SC,f_resampled,c2,t_cohDet,4000,"Coherent Detector with Frequency Shift",p,q,original_Fs);
 CoherentDetector(DBS_SC,f_resampled,c3,t_cohDet,4000,"Coherent Detector with Phase Shift",p,q,original_Fs);

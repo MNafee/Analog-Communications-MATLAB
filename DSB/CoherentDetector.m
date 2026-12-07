@@ -14,6 +14,7 @@ function [] = CoherentDetector(X,Fs,C,t,cutoff,msg,p,q,original_Fs)
     figure("Name",msg);
     subplot(1,2,1);
     plot(f_axis,20*log10(abs(detected_filtered_f) + 1e-10));
+    xlim([-10e3 10e3]);
     title('Coherent detector — Frequency Domain');
     
     subplot(1,2,2);
