@@ -1,0 +1,26 @@
+function [] = CoherentDetector(X,Fs,C,t,cutoff,msg,p,q,original_Fs)
+
+    detected = X.*C;
+    detected_filtered_f = IdealLPF(detected,Fs,cutoff);
+    detected = real(ifft(ifftshift(detected_filtered_f)));
+    N = length(X);
+    f_axis = (-floor(N/2):ceil(N/2)-1) * (Fs / N);
+    
+    
+    figure("Name",msg);
+    subplot(1,2,1);
+    plot(f_axis,20*log10(abs(detected_filtered_f) + 1e-10));
+    title('Coherent detector — Frequency Domain');
+    
+    subplot(1,2,2);
+    plot(t,detected);
+    title('Coherent detector — Time Domain');
+    
+    
+    rx = resample(detected, q, p);     % back to 48 kHz
+    fname = msg + ".wav";
+    rx = rx/max(abs(rx));
+    audiowrite(fname, rx, original_Fs);
+
+end
+
