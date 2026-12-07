@@ -74,10 +74,6 @@ f_axis_resampled = (-N_fft_resampled/2:N_fft_resampled/2-1) * (f_resampled / N_f
 
 
 
-
-
-
-
 carrier = cos(2 * pi * f_carrier * t_resampled);
 
 

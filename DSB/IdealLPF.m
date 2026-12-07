@@ -1,3 +1,8 @@
+% This is an idea Low pass filter function
+% gets the frequncy representation of the signal and multiplies it with a
+% mask to remove the values outside the passband
+
+
 function [X_filtered_freq] = IdealLPF(X,Fs,cutoff)
 
     N = length(X);

@@ -1,3 +1,7 @@
+% step #1: multiply the modulated message with the carrier 
+% step #2: pass the resulting signal through an LPF to remove the high
+% frequency component
+
 function [] = CoherentDetector(X,Fs,C,t,cutoff,msg,p,q,original_Fs)
 
     detected = X.*C;
