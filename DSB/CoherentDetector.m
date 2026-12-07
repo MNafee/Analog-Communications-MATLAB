@@ -16,10 +16,14 @@ function [] = CoherentDetector(X,Fs,C,t,cutoff,msg,p,q,original_Fs)
     plot(f_axis,20*log10(abs(detected_filtered_f) + 1e-10));
     xlim([-10e3 10e3]);
     title('Coherent detector — Frequency Domain');
+    xlabel('Frequency (Hz)'); ylabel('Magnitude (dB)');
+    grid on;
     
     subplot(1,2,2);
     plot(t,detected);
     title('Coherent detector — Time Domain');
+    xlabel("Time (s)"); ylabel('Magnitude');
+    grid on;
     
     
     rx = resample(detected, q, p);     % back to 48 kHz

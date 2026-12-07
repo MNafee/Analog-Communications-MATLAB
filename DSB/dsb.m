@@ -4,13 +4,13 @@ original = original(:,1);
 N = length(original);
 
 %% Time plot
-t = linspace(0, (N-1) / original_Fs, N);
+t = linspace(0, (N-1) / original_Fs, N); 
 
 figure();
 plot(t,original)
 title("Original Signal — Time Domain")
-xlabel("Time")
-
+xlabel("Time (s)"); ylabel('Magnitude');
+grid on;
 
 %% Frequency plot
 %N_fft = 2^nextpow2(N);
@@ -27,7 +27,7 @@ figure();
 plot(f_axis, X_db);
 title('Original Signal — Frequency Domain');
 xlabel('Frequency (Hz)'); ylabel('Magnitude (dB)');
-%xlim([-original_Fs/2 original_Fs/2]); grid on;
+grid on;
 
 
 
@@ -39,7 +39,10 @@ X_filtered_freq_db = 20*log10(abs(X_filtered_freq) + 1e-10);
 
 figure();
 plot(f_axis,X_filtered_freq_db);
-title('Filtered Signal — Frequency domain')
+title('Filtered Signal — Frequency domain');
+xlabel('Frequency (Hz)'); ylabel('Magnitude (dB)');
+grid on;
+
 
 
 X_filtered = real(ifft(ifftshift(X_filtered_freq)));
@@ -93,17 +96,21 @@ figure();
 plot(f_axis_resampled,DBS_SC_f_db);
 xlim([-150e3 150e3])
 title('DSB-SC — Frequency Domain')
+xlabel('Frequency (Hz)'); ylabel('Magnitude (dB)');
+grid on;
 
 figure();
 plot(f_axis_resampled,DBS_TC_f_db);
 xlim([-150e3 150e3])
 title('DSB-TC — Frequency Domain')
+xlabel('Frequency (Hz)'); ylabel('Magnitude (dB)');
+grid on;
 
 
-% THE DSB_SC and DSB-TC don't look right, because the resampled message has
-% values outside the lpf bw of 4k, because the resample function uses a
-% non-ideal in it.
-% wana mkasel ashof how to create a perfect resample
+% THE DSB_SC and DSB-TC don't look right, like the resampled message has
+% values outside the lpf bw of 4k, this is because the resample function uses a
+% non-ideal filter in it.
+% wana mkasel ashof how to create a perfect resample.
 
 
 
@@ -126,9 +133,15 @@ t_rx = (0:length(resampled_TC)-1)'/original_Fs;
 
 figure; plot(t_rx,resampled_SC);
 title("Envelop Detector DSB-SC — Time Domain" );
+xlabel("Time (s)"); ylabel('Magnitude');
+grid on;
 
 figure; plot(t_rx,resampled_TC);
 title("Envelop Detector DSB-TC — Time Domain" );
+xlabel("Time (s)"); ylabel('Magnitude');
+grid on;
+
+
 
 % Note: as seen in the time domain figure for the DSB_SC, the envelop gives
 % |m(t)|, due to phase reversals when the msg signals crosses the x-axis,
@@ -142,12 +155,12 @@ t_cohDet = (0:length(DBS_SC)-1)'/f_resampled;
 c1 = cos(2 * pi * f_carrier * t_cohDet);
 c2 = cos(2 * pi * (f_carrier + 100) * t_cohDet);
 c3 = cos(2 * pi * f_carrier * t_cohDet + (20*pi/180));
-%X_snr0  = awgn(DBS_SC,0 ,"measured");
-%X_snr10 = awgn(DBS_SC,10,"measured");
-%X_snr30 = awgn(DBS_SC,30,"measured");
+X_snr0  = awgn(DBS_SC,0 ,"measured");
+X_snr10 = awgn(DBS_SC,10,"measured");
+X_snr30 = awgn(DBS_SC,30,"measured");
 
-%CoherentDetector(X_snr0,f_resampled,c1,t_cohDet,4000,"Coherent Detector SNR_0",p,q,original_Fs);
-%CoherentDetector(X_snr10,f_resampled,c1,t_cohDet,4000,"Coherent Detector SNR_10",p,q,original_Fs);
-%CoherentDetector(X_snr30,f_resampled,c1,t_cohDet,4000,"Coherent Detector SNR_30",p,q,original_Fs);
+CoherentDetector(X_snr0,f_resampled,c1,t_cohDet,4000,"Coherent Detector SNR_0",p,q,original_Fs);
+CoherentDetector(X_snr10,f_resampled,c1,t_cohDet,4000,"Coherent Detector SNR_10",p,q,original_Fs);
+CoherentDetector(X_snr30,f_resampled,c1,t_cohDet,4000,"Coherent Detector SNR_30",p,q,original_Fs);
 CoherentDetector(DBS_SC,f_resampled,c2,t_cohDet,4000,"Coherent Detector with Frequency Shift",p,q,original_Fs);
 CoherentDetector(DBS_SC,f_resampled,c3,t_cohDet,4000,"Coherent Detector with Phase Shift",p,q,original_Fs);
