@@ -4,7 +4,7 @@
 
 function [] = CoherentDetector(X,Fs,C,t,cutoff,msg,p,q,original_Fs)
 
-    detected = X.*C;
+    detected = 2 * (X.*C);
     detected_filtered_f = IdealLPF(detected,Fs,cutoff);
     detected = real(ifft(ifftshift(detected_filtered_f)));
     N = length(X);
@@ -12,9 +12,11 @@ function [] = CoherentDetector(X,Fs,C,t,cutoff,msg,p,q,original_Fs)
     
     
     figure("Name",msg);
+    sgtitle(msg);
     subplot(1,2,1);
     plot(f_axis,20*log10(abs(detected_filtered_f) + 1e-10));
     xlim([-10e3 10e3]);
+    ylim([-20 80]);
     title('Coherent detector — Frequency Domain');
     xlabel('Frequency (Hz)'); ylabel('Magnitude (dB)');
     grid on;
@@ -28,7 +30,8 @@ function [] = CoherentDetector(X,Fs,C,t,cutoff,msg,p,q,original_Fs)
     
     rx = resample(detected, q, p);     % back to 48 kHz
     fname = msg + ".wav";
-    rx = rx/max(abs(rx));
+    % rx = rx/max(abs(rx)); %normalizing ruins the attenuation effect in
+    % the audio file
     audiowrite(fname, rx, original_Fs);
 
 end
